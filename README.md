@@ -3,7 +3,7 @@
 Place the NASM 3.02 source checkout in `upstream`. The tested revision is
 `fbdc88565ccccfa0e8c69b21b1953d1eded02e89`. CMake uses Python, Make and
 Perl to generate the upstream instruction, register and macro tables in a
-private build directory. The build includes NASM's bundled zlib.
+private build directory. The host build uses NASM's bundled zlib. The guest build links the SDK's shared zlib.
 
 Run from the workspace root with an installed EFI64-DOS SDK.
 
@@ -19,7 +19,8 @@ cmake --install build/nasm/guest --prefix "$PWD/build/tools-stage"
 
 The host assembler is `build/nasm/host/nasm`. The guest assembler runs
 independently inside EFI64-DOS. Install `bin/NASM.EXE` and
-`usr/share/NASM-LICENSE.txt` on the guest volume.
+`usr/share/NASM-LICENSE.txt` on the guest volume with `libz.dynll` and
+`libcommands1.dynll` in `/usr/lib64`.
 
 For a native EDOS application use Microsoft x64 calling conventions and
 assemble a Win64 COFF object. The updated EDOS TinyCC linker accepts

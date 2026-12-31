@@ -1,0 +1,3 @@
+config NASM
+    bool "Guest NASM assembler"
+    select GUEST_ZLIB
